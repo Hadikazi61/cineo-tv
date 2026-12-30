@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#05040a">
+  <meta name="color-scheme" content="dark">
+  <title>Cineo TV — پخش زنده تلویزیون فارسی</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="./channels.js"></script>
+  <script defer src="./hls.min.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <!-- Inline icon sprite: no external icon font or CDN -->
+  <svg class="svg-sprite" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="i-home" viewBox="0 0 24 24"><path d="M3.5 10.8 12 3.6l8.5 7.2"/><path d="M5.7 9.5V20a1 1 0 0 0 1 1h3.1v-5.6h4.4V21h3.1a1 1 0 0 0 1-1V9.5"/></symbol>
+      <symbol id="i-tv" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="13.5" rx="2.6"/><path d="M8 21h8M8.5 2.8l3.5 2.9 3.5-2.9"/></symbol>
+      <symbol id="i-film" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.8"/><path d="M7.5 4v16M16.5 4v16M3 9h4.5M3 15h4.5M16.5 9H21M16.5 15H21"/></symbol>
+      <symbol id="i-news" viewBox="0 0 24 24"><path d="M4 5.2h12.5v14H5.8A1.8 1.8 0 0 1 4 17.4z"/><path d="M16.5 9H20v8.2a2 2 0 0 1-2 2h-.8"/><path d="M7 8.6h6.5M7 12h6.5M7 15.4h4"/></symbol>
+      <symbol id="i-sport" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m12 7.2 3.1 2.3-1.2 3.7h-3.8L9 9.5zm0 0V3.4M15.1 9.5l3.6-1.2M13.9 13.2l2.3 3.1M10.1 13.2l-2.3 3.1M9 9.5 5.3 8.3M7 18.8l1.5-2.5M17 18.8l-1.5-2.5"/></symbol>
+      <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5.5l10-2v12.2"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="15.7" r="2.5"/></symbol>
+      <symbol id="i-kids" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.2c.9 1.3 2 2 3.5 2s2.6-.7 3.5-2"/><circle cx="9" cy="9.5" r=".7" fill="currentColor" stroke="none"/><circle cx="15" cy="9.5" r=".7" fill="currentColor" stroke="none"/></symbol>
+      <symbol id="i-radio" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="12" rx="2.5"/><path d="m7 8 10.5-4.2"/><circle cx="8" cy="14" r="2.3"/><path d="M13.5 12.3h4M13.5 15.7h4"/></symbol>
+      <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.3S3.7 15.5 3.7 9.4A4.6 4.6 0 0 1 12 6.9a4.6 4.6 0 0 1 8.3 2.5c0 6.1-8.3 10.9-8.3 10.9Z"/></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></symbol>
+      <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 4.8v14.4a.7.7 0 0 0 1.1.6l10.7-7.2a.7.7 0 0 0 0-1.2L9.1 4.2A.7.7 0 0 0 8 4.8Z" fill="currentColor" stroke="none"/></symbol>
+      <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M6 4.2A1.2 1.2 0 0 1 7.2 3h9.6A1.2 1.2 0 0 1 18 4.2V21l-6-3.7L6 21z"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+      <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 7v5h-5"/><path d="M19.2 12A7.5 7.5 0 1 0 17 17.7"/></symbol>
+      <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.7v12.6L7.5 14.5H4z"/><path d="m16 9.4 4.6 4.6M20.6 9.4 16 14"/></symbol>
+      <symbol id="i-volume" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.7v12.6L7.5 14.5H4z"/><path d="M15.2 9a4.3 4.3 0 0 1 0 6M17.8 6.5a7.8 7.8 0 0 1 0 11"/></symbol>
+      <symbol id="i-chev-left" viewBox="0 0 24 24"><path d="m14.5 5-7 7 7 7"/></symbol>
+      <symbol id="i-chev-right" viewBox="0 0 24 24"><path d="m9.5 5 7 7-7 7"/></symbol>
+      <symbol id="i-chev-up" viewBox="0 0 24 24"><path d="m5 14.5 7-7 7 7"/></symbol>
+      <symbol id="i-chev-down" viewBox="0 0 24 24"><path d="m5 9.5 7 7 7-7"/></symbol>
+      <symbol id="i-radio-waves" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.2" fill="currentColor" stroke="none"/><path d="M8.2 8.2a5.4 5.4 0 0 0 0 7.6M15.8 8.2a5.4 5.4 0 0 1 0 7.6M5.3 5.3a9.5 9.5 0 0 0 0 13.4M18.7 5.3a9.5 9.5 0 0 1 0 13.4"/></symbol>
+    </defs>
+  </svg>
+
+  <div id="app" class="app" data-region="ribbon">
+    <div class="ambient" aria-hidden="true">
+      <span class="ambient-glow ambient-glow-a"></span>
+      <span class="ambient-glow ambient-glow-b"></span>
+      <span class="ambient-grid"></span>
+      <span class="ambient-grain"></span>
+    </div>
+
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="Cineo TV — خانه">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 58 38" fill="none">
+            <defs>
+              <linearGradient id="brandGrad" x1="4" y1="30" x2="54" y2="8" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#5b4dff"/>
+                <stop offset=".52" stop-color="#9b5cff"/>
+                <stop offset="1" stop-color="#36c7ff"/>
+              </linearGradient>
+            </defs>
+            <path d="M3 28.5C12.5 6.5 45.5 6.5 55 28.5" stroke="url(#brandGrad)" stroke-width="4.2" stroke-linecap="round"/>
+            <path d="M3 28.5C12.5 6.5 45.5 6.5 55 28.5V35H3Z" fill="url(#brandGrad)" opacity=".18"/>
+            <rect x="25.2" y="8.2" width="7.6" height="13.2" rx="2.2" fill="#fff" opacity=".94"/>
+          </svg>
+        </span>
+        <span class="brand-type"><span class="brand-name">Cineo</span><span class="brand-tv">TV</span></span>
+      </a>
+
+      <div class="nav-wrap">
+        <nav id="mainNav" class="nav" aria-label="دسته‌بندی‌ها"></nav>
+      </div>
+
+      <button id="searchTrigger" class="search-trigger" type="button" aria-label="جستجوی کانال" title="جستجو (Enter)">
+        <svg class="ico ico-search"><use href="#i-search"/></svg>
+        <span class="search-trigger-label">جستجو</span>
+      </button>
+    </header>
+
+    <main class="stage">
+      <section id="hero" class="hero" aria-label="کانال انتخاب‌شده">
+        <div class="hero-copy">
+          <div class="hero-eyebrow">
+            <span class="live-pill"><i class="live-dot"></i><span id="heroLiveText">پخش زنده</span></span>
+            <span id="heroCategory" class="meta-pill meta-category">تلویزیون</span>
+            <span id="heroSource" class="meta-pill meta-source">منبع زنده</span>
+          </div>
+
+          <h1 id="heroTitle" class="hero-title" dir="auto">شبکه ۱</h1>
+          <p id="heroSubtitle" class="hero-subtitle">پخش زنده و بی‌وقفه روی تلویزیون شما — بدون ثبت‌نام، با کیفیت تطبیقی.</p>
+
+          <div class="hero-facts" aria-label="مشخصات پخش">
+            <span class="fact"><svg class="ico"><use href="#i-tv"/></svg><span id="heroFormat">HLS · کیفیت تطبیقی</span></span>
+            <span class="fact"><span class="fact-bullet"></span><span id="heroCountLabel">۳۳۵ کانال زنده</span></span>
+          </div>
+
+          <div class="hero-actions" role="group" aria-label="کنترل‌های کانال">
+            <button id="heroPlay" class="btn btn-primary" type="button">
+              <span class="btn-play-icon"><svg class="ico"><use href="#i-play"/></svg></span>
+              <span class="btn-text">پخش زنده</span>
+              <kbd class="btn-kbd">OK</kbd>
+            </button>
+            <button id="heroSave" class="btn btn-ghost" type="button" aria-pressed="false">
+              <svg class="ico ico-heart"><use href="#i-heart"/></svg>
+              <span id="heroSaveLabel" class="btn-text">ذخیره</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="heroArt" class="hero-art" aria-hidden="true">
+          <div class="hero-orbit hero-orbit-one"></div>
+          <div class="hero-orbit hero-orbit-two"></div>
+          <div class="hero-orb">
+            <span class="hero-orb-ring"></span>
+            <span class="hero-orb-sheen"></span>
+            <b id="heroMonogram" class="hero-monogram">ش۱</b>
+            <span id="heroOrbTag" class="hero-orb-tag">LIVE</span>
+          </div>
+          <span class="hero-art-caption" id="heroArtCaption">CINEO · LIVE CHANNELS</span>
+        </div>
+
+        <div id="heroEmpty" class="hero-empty" hidden>
+          <span class="hero-empty-icon"><svg class="ico"><use href="#i-bookmark"/></svg></span>
+          <h1>هنوز کانالی ذخیره نکرده‌اید</h1>
+          <p>روی هر کانالی که دوست دارید دکمهٔ ذخیره را بزنید تا همیشه اینجا در دسترس باشد.</p>
+          <button id="emptyGoHome" class="btn btn-primary" type="button"><span class="btn-text">دیدن همهٔ کانال‌ها</span></button>
+        </div>
+      </section>
+
+      <section class="ribbon-zone" aria-label="نوار کانال‌ها">
+        <div class="horizon-mist" aria-hidden="true"></div>
+        <svg class="horizon-arc" viewBox="0 0 1920 360" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="arcFill" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#6b5cff" stop-opacity=".46"/>
+              <stop offset=".45" stop-color="#5038ff" stop-opacity=".20"/>
+              <stop offset="1" stop-color="#140d45" stop-opacity="0"/>
+            </linearGradient>
+            <linearGradient id="arcLine" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#3d7bff" stop-opacity=".15"/>
+              <stop offset=".25" stop-color="#6358ff"/>
+              <stop offset=".5" stop-color="#b364ff"/>
+              <stop offset=".75" stop-color="#6358ff"/>
+              <stop offset="1" stop-color="#3d7bff" stop-opacity=".15"/>
+            </linearGradient>
+            <filter id="arcGlow" x="-20%" y="-40%" width="140%" height="220%">
+              <feGaussianBlur stdDeviation="12" result="blur"/>
+              <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+          </defs>
+          <path d="M0 326 Q960 192 1920 326 L1920 360 L0 360 Z" fill="url(#arcFill)"/>
+          <path d="M0 326 Q960 192 1920 326" fill="none" stroke="url(#arcLine)" stroke-width="6" filter="url(#arcGlow)"/>
+          <path d="M0 330 Q960 200 1920 330" fill="none" stroke="url(#arcLine)" stroke-width="1.6" opacity=".8"/>
+        </svg>
+
+        <div id="ribbon" class="ribbon" role="listbox" aria-label="کانال‌های زنده"></div>
+
+        <div id="ribbonEmpty" class="ribbon-empty" hidden>
+          <span>هنوز چیزی ذخیره نشده است</span>
+        </div>
+
+        <div class="dock-label" aria-hidden="true">
+          <span class="dock-dot"></span>
+          <span id="dockTitle">همه کانال‌ها</span>
+          <span class="dock-sep">·</span>
+          <span id="dockCount">۳۳۵ کانال</span>
+        </div>
+      </section>
+    </main>
+
+    <div class="remote-hints" aria-hidden="true">
+      <span><kbd>▲</kbd><kbd>▼</kbd> حرکت</span>
+      <span><kbd>◀</kbd><kbd>▶</kbd> کانال</span>
+      <span><kbd>OK</kbd> پخش</span>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </div>
+
+  <!-- Search overlay -->
+  <div id="searchOverlay" class="overlay search-overlay" role="dialog" aria-modal="true" aria-label="جستجوی کانال" hidden>
+    <div class="search-panel">
+      <div class="search-head">
+        <div class="search-field">
+          <svg class="ico search-field-icon"><use href="#i-search"/></svg>
+          <input id="searchInput" type="search" inputmode="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="نام کانال، دسته یا منبع را جستجو کنید…" aria-label="جستجوی کانال">
+          <button id="searchClear" class="search-clear" type="button" aria-label="پاک کردن جستجو" hidden><svg class="ico"><use href="#i-close"/></svg></button>
+        </div>
+        <button id="searchClose" class="search-close" type="button"><span>بستن</span><svg class="ico"><use href="#i-close"/></svg></button>
+      </div>
+      <div class="search-meta">
+        <span id="searchCount" class="search-count"></span>
+        <span class="search-help"><kbd>▲</kbd><kbd>▼</kbd> انتخاب · <kbd>OK</kbd> پخش · <kbd>Back</kbd> بستن</span>
+      </div>
+      <div id="searchResults" class="search-results" role="listbox" aria-label="نتایج جستجو"></div>
+      <div id="searchEmpty" class="search-empty" hidden>
+        <span class="search-empty-ring"><svg class="ico"><use href="#i-search"/></svg></span>
+        <h3>کانالی پیدا نشد</h3>
+        <p>عبارت دیگری امتحان کنید؛ مثلاً «خبر»، «ورزش» یا «رادیو».</p>
+      </div>
+      <div class="search-foot" aria-hidden="true">
+        <span class="search-foot-line"></span>
+        <span>جستجو در ۳۳۵ کانال زندهٔ فارسی</span>
+        <span class="search-foot-line"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fullscreen live player -->
+  <div id="player" class="player" role="dialog" aria-modal="true" aria-label="پخش زنده" hidden>
+    <video id="playerVideo" playsinline webkit-playsinline preload="auto"></video>
+
+    <div id="playerRadioBg" class="player-radio-bg" hidden aria-hidden="true">
+      <span class="radio-wave radio-wave-1"></span>
+      <span class="radio-wave radio-wave-2"></span>
+      <span class="radio-wave radio-wave-3"></span>
+      <span id="playerRadioMono" class="radio-mono">ر</span>
+      <span class="radio-caption"><svg class="ico"><use href="#i-radio-waves"/></svg> پخش زندهٔ صوتی</span>
+    </div>
+
+    <div class="player-vignette" aria-hidden="true"></div>
+
+    <div id="playerHud" class="player-hud">
+      <div class="hud-top">
+        <div class="hud-channel">
+          <div class="hud-eyebrow">
+            <span class="live-pill"><i class="live-dot"></i><span id="playerLiveText">پخش زنده</span></span>
+            <span id="playerCategory" class="meta-pill">تلویزیون</span>
+          </div>
+          <h2 id="playerTitle" dir="auto">شبکه ۱</h2>
+          <p id="playerMeta"></p>
+        </div>
+        <div class="hud-actions">
+          <button id="playerFav" class="hud-icon-btn" type="button" aria-label="ذخیره در علاقه‌مندی‌ها"><svg class="ico ico-heart"><use href="#i-heart"/></svg></button>
+          <button id="playerMute" class="hud-icon-btn" type="button" aria-label="بی‌صدا"><svg class="ico"><use href="#i-volume"/></svg></button>
+          <button id="playerClose" class="hud-close" type="button"><span>بازگشت</span><svg class="ico"><use href="#i-close"/></svg></button>
+        </div>
+      </div>
+
+      <div class="hud-center">
+        <div id="playerLoading" class="player-loading" hidden>
+          <span class="spinner"></span>
+          <span id="playerLoadingText">در حال اتصال به پخش زنده…</span>
+        </div>
+        <div id="playerError" class="player-error" hidden>
+          <span class="player-error-icon"><svg class="ico"><use href="#i-tv"/></svg></span>
+          <h3>پخش این جریان ممکن نشد</h3>
+          <p id="playerErrorText">این کانال در حال حاضر از شبکهٔ فعلی در دسترس نیست.</p>
+          <button id="playerRetry" class="btn btn-primary" type="button">
+            <svg class="ico"><use href="#i-refresh"/></svg>
+            <span class="btn-text">تلاش دوباره</span>
+            <kbd class="btn-kbd">OK</kbd>
+          </button>
+        </div>
+      </div>
+
+      <div class="hud-bottom">
+        <button id="playerPrev" class="zap-btn" type="button">
+          <svg class="ico"><use href="#i-chev-right"/></svg>
+          <span><small>کانال قبلی</small><b id="playerPrevName">—</b></span>
+        </button>
+        <div class="hud-tip">
+          <kbd>◀</kbd><span>بعدی</span>
+          <kbd>▶</kbd><span>قبلی</span>
+          <span class="hud-tip-sep"></span>
+          <span><kbd>OK</kbd> نمایش کنترل‌ها</span>
+        </div>
+        <button id="playerNext" class="zap-btn" type="button">
+          <span><small>کانال بعدی</small><b id="playerNextName">—</b></span>
+          <svg class="ico"><use href="#i-chev-left"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <noscript>
+    <div class="noscript-note">برای پخش زنده، جاوااسکریپت مرورگر را فعال کنید.</div>
+  </noscript>
+</body>
+</html>
